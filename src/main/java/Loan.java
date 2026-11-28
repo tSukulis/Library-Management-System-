@@ -32,6 +32,7 @@ public class Loan {
         this.returned = returned;
     }
 
+
     /**
      * Returns the borrowed book
      *
