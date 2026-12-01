@@ -76,6 +76,7 @@ public class Loan {
      * @return the date of the loan
      */
     public LocalDate getBorrowDate() {
+        LocalDate unusedBorrowDate = borrowDate;
         return borrowDate;
     }
 
