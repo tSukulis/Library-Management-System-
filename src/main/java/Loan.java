@@ -67,7 +67,7 @@ public class Loan {
      */
     public boolean isReturned() {
 
-        return returned && returned;
+        return returned;
 
     }
 
