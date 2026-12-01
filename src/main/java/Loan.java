@@ -66,6 +66,7 @@ public class Loan {
      * @return true if the loan has been returned, false otherwise
      */
     public boolean isReturned() {
+
         return returned;
 
     }
@@ -76,7 +77,6 @@ public class Loan {
      * @return the date of the loan
      */
     public LocalDate getBorrowDate() {
-        LocalDate unusedBorrowDate = borrowDate;
         return borrowDate;
     }
 
