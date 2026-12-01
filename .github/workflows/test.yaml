@@ -96,6 +96,7 @@ jobs:
 
   Build-Jar:
     needs: Test-Code_Coverage
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     
     steps:
