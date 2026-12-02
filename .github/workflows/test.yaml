@@ -68,7 +68,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.sonar/cache
-          key: ${{runner.os}}-sonar
+          key: ${{runner.os}}-sonar-${{hashFiles('**/pom.xml')}}
+          restore-keys: ${{runner.os}}-sonar-
         
       - name: SonarQube analysis
         if: runner.os == 'Linux'
