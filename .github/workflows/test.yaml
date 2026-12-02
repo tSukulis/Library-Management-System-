@@ -62,12 +62,19 @@ jobs:
       - name: Test (Windows and macOS)
         if: runner.os != 'Linux'
         run: mvn -B test "-Djacoco.skip=true" --file pom.xml
+
+      - name: Cache Sonarqube packages
+        if: runner.os == 'Linux'
+        uses: actions/cache@v6
+        with:
+          path: ~/.sonar/cache
+          key: ${{runner.os}}-sonar
         
       - name: SonarQube analysis
         if: runner.os == 'Linux'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B sonar:sonar
+        run: mvn -B sonar:sonar -Dsonar.qualitygate.wait=true
 
 
       - name: Publish Test Results (ubuntu)
