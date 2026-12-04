@@ -1,0 +1,6 @@
+#!/bin/sh
+# sonar pre-commit hook - installed by sonar integrate git
+SONAR_BIN=$(command -v sonar 2>/dev/null || :)
+[ -z "$SONAR_BIN" ] && SONAR_BIN=${XDG_DATA_HOME:-$HOME/.local/share}/sonarqube-cli/bin/sonar
+[ ! -x "$SONAR_BIN" ] && { echo "sonarqube-cli not found, skipping secrets scan"; exit 0; }
+"$SONAR_BIN" hook git-pre-commit --dependency-risks -p 'tSukulis_Library-Management-System'
