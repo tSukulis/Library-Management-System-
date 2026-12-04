@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "Running maven tests before pushing"
+
+mvn -B test || exit 1
+
+echo "Tests passed. Push allowed."
