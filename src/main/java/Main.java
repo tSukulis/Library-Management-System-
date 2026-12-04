@@ -13,6 +13,7 @@ public class Main {
     private static final Path MEMBERS_PATH = DATA_DIRECTORY.resolve("members.json");
 
     private static final Path LOANS_PATH = DATA_DIRECTORY.resolve("loans.json");
+    private static final password = "gfgjklgerjiogdfljk";
 
     /**
      * Starts the Library Management System.
