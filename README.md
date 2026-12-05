@@ -1,11 +1,6 @@
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=shazforiot_k8s-beginner-project&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=shazforiot_k8s-beginner-project)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=shazforiot_k8s-beginner-project&metric=bugs)](...)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=shazforiot_k8s-beginner-project&metric=vulnerabilities)](...)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=shazforiot_k8s-beginner-project&metric=code_smells)](...)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=shazforiot_k8s-beginner-project&metric=duplicated_lines_density)](...)
-
 # Library Management System
 
+[![Build-Deploy](https://github.com/tSukulis/Library-Management-System-/actions/workflows/test.yaml/badge.svg?branch=main&event=push)](https://github.com/tSukulis/Library-Management-System-/actions/workflows/test.yaml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=tSukulis_Library-Management-System&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=tSukulis_Library-Management-System)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=tSukulis_Library-Management-System&metric=bugs)](https://sonarcloud.io/summary/new_code?id=tSukulis_Library-Management-System)
 [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=tSukulis_Library-Management-System&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=tSukulis_Library-Management-System)
@@ -17,6 +12,30 @@
 ![JUnit 5](https://img.shields.io/badge/Tests-JUnit%205-green)
 
 A Java 21 console application for managing a library’s books, members, and loans. It uses Jackson to read and write records in JSON.
+
+## CI/CD with GitHub Actions
+
+The [Build-Deploy workflow](.github/workflows/test.yaml) validates changes on Linux, Windows, and macOS and publishes a Maven snapshot to Azure Artifacts after a successful push to `main`.
+
+| Stage | What runs |
+| --- | --- |
+| Lint | Checkstyle runs on Ubuntu before the test matrix starts. |
+| Test and analyze | JUnit 5 runs on all three platforms, and each runner publishes its results as a GitHub check. Ubuntu enforces a JaCoCo minimum of 50% line coverage per package and waits for the SonarQube quality gate. |
+| Package | After the test matrix passes on a push to `main`, Maven builds the JAR and uploads it as the `Library_jar` workflow artifact. |
+| Publish | The deploy job downloads that artifact and publishes the snapshot JAR to an Azure Artifacts Maven feed using credentials stored in GitHub Actions secrets. |
+
+Pull requests targeting `main` run lint and tests. The workflow skips automatic runs for Markdown-only changes and supports manual runs of the validation jobs. Each job caches Maven dependencies, and the Linux test runner also caches Sonar analysis files.
+
+### Local Git hooks
+
+Enable the repository’s [Git hooks](.githooks) from the root of your clone.
+
+```bash
+git config --local core.hooksPath .githooks
+```
+
+- [Pre-commit](.githooks/pre-commit) was installed with the SonarQube CLI command `sonar integrate git`. It checks for secrets and dependency risks. Git continues with the commit if the CLI is unavailable.
+- [Pre-push](.githooks/pre-push) runs `mvn -B test` and blocks the push if the command fails.
 
 ## Features
 
@@ -49,7 +68,7 @@ mvn test
 mvn checkstyle:check
 ```
 
-The test phase generates a JaCoCo report at `target/site/jacoco/index.html` and requires at least 50% line coverage per package. The [GitHub Actions workflow](.github/workflows/test.yaml) runs tests on Linux, Windows, and macOS and runs SonarQube analysis on Linux.
+The test phase generates a JaCoCo report at `target/site/jacoco/index.html` and requires at least 50% line coverage per package.
 
 ## Project structure
 
