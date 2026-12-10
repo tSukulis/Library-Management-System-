@@ -1,0 +1,76 @@
+name: Test-Code_Coverage
+
+
+on:
+    workflow_call
+
+jobs:
+  Test-Code_Coverage:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    runs-on: ${{matrix.os}}
+    permissions: 
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+        
+      - name: set up java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Test and coverage (Ubuntu)
+        if: runner.os == 'Linux'
+
+        run: mvn -B test --file pom.xml
+
+      - name: Test (Windows and macOS)
+        if: runner.os != 'Linux'
+        run: mvn -B test "-Djacoco.skip=true" --file pom.xml
+
+      - name: Cache Sonarqube packages
+        if: runner.os == 'Linux'
+        uses: actions/cache@v6
+        with:
+          path: ~/.sonar/cache
+          key: ${{runner.os}}-sonar-${{hashFiles('**/pom.xml')}}
+          restore-keys: ${{runner.os}}-sonar-
+        
+      - name: SonarQube analysis
+        if: runner.os == 'Linux'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: mvn -B sonar:sonar -Dsonar.qualitygate.wait=true
+
+
+      - name: Publish Test Results (ubuntu)
+        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
+        if: ${{ !cancelled() && runner.os == 'Linux'}}
+        with:
+          files: target/surefire-reports/TEST-*.xml
+          check_name: Test Results (${{ matrix.os}})
+
+      - name: Publish Test Results (macOS)
+        if: ${{ !cancelled() && runner.os == 'macOS' }}
+        uses: EnricoMi/publish-unit-test-result-action/macos@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
+        with:
+          files: target/surefire-reports/TEST-*.xml
+          check_name: Test Results (${{ matrix.os}})
+
+
+      - name: Publish Test Results (windows)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        uses: EnricoMi/publish-unit-test-result-action/windows@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
+        with:
+          files: target/surefire-reports/TEST-*.xml
+          check_name: Test Results (${{ matrix.os}})
