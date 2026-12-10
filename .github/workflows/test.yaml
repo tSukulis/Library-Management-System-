@@ -13,23 +13,8 @@ on:
 
 jobs:
   Linter:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: checkout repo
-        uses: actions/checkout@v7
-
-      - name: set up java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
-      - name: linter
-        run: mvn -B checkstyle:check
-        
-        
+    uses: ./.github/workflows/linter.yml
+                
   Test-Code_Coverage:
     needs: Linter
     strategy:
