@@ -21,7 +21,9 @@ jobs:
       contents: read
       checks: write
       pull-requests: write
-    uses: ./.github/workflows/test_code_coverage.yml 
+    uses: ./.github/workflows/test_code_coverage.yml
+    secrets: 
+      SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
 
   Build-Jar:
     needs: Test-Code_Coverage
