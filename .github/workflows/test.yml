@@ -17,7 +17,10 @@ jobs:
                 
   Test-Code_Coverage:
     needs: Linter
-
+    permissions: 
+      contents: read
+      checks: write
+      pull-requests: write
     uses: ./.github/workflows/test_code_coverage.yml 
 
   Build-Jar:
