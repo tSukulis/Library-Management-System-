@@ -2,7 +2,10 @@ name: Test-Code_Coverage
 
 
 on:
-    workflow_call
+  workflow_call:
+    secrets:
+      SONAR_TOKEN:
+        required: true
 
 jobs:
   Test-Code_Coverage:
