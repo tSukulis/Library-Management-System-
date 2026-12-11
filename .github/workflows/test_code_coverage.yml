@@ -56,24 +56,10 @@ jobs:
         run: mvn -B sonar:sonar -Dsonar.qualitygate.wait=true
 
 
-      - name: Publish Test Results (ubuntu)
-        uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
-        if: ${{ !cancelled() && runner.os == 'Linux'}}
+      - name: Publish test results to github
+        if: ${{!cancelled()}}
+        uses: ./.github/actions/publish_test_results_to_github.yml
         with:
-          files: target/surefire-reports/TEST-*.xml
-          check_name: Test Results (${{ matrix.os}})
+          os: ${{matrix.os}}
 
-      - name: Publish Test Results (macOS)
-        if: ${{ !cancelled() && runner.os == 'macOS' }}
-        uses: EnricoMi/publish-unit-test-result-action/macos@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
-        with:
-          files: target/surefire-reports/TEST-*.xml
-          check_name: Test Results (${{ matrix.os}})
-
-
-      - name: Publish Test Results (windows)
-        if: ${{ !cancelled() && runner.os == 'Windows' }}
-        uses: EnricoMi/publish-unit-test-result-action/windows@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
-        with:
-          files: target/surefire-reports/TEST-*.xml
-          check_name: Test Results (${{ matrix.os}})
+      
