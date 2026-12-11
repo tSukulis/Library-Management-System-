@@ -63,7 +63,7 @@ jobs:
 
       - name: Publish test results to github
         if: ${{!cancelled()}}
-        uses: ./.github/actions/publish_test_results_to_github.yml
+        uses: ./.github/actions/publish_test_results
         with:
           os: ${{matrix.os}}
 
