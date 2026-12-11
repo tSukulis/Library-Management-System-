@@ -12,16 +12,16 @@ runs:
     - name: Publish Test Results (ubuntu)
       uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
       if: ${{ !cancelled() && runner.os == 'Linux'}}
-        with:
-          files: target/surefire-reports/TEST-*.xml
-          check_name: Test Results (${{ input.os}})
+      with:
+        files: target/surefire-reports/TEST-*.xml
+        check_name: Test Results (${{ inputs.os}})
 
     - name: Publish Test Results (macOS)
       if: ${{ !cancelled() && runner.os == 'macOS' }}
       uses: EnricoMi/publish-unit-test-result-action/macos@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
       with:
         files: target/surefire-reports/TEST-*.xml
-        check_name: Test Results (${{ input.os}})
+        check_name: Test Results (${{ inputs.os}})
 
 
     - name: Publish Test Results (windows)
@@ -29,4 +29,4 @@ runs:
       uses: EnricoMi/publish-unit-test-result-action/windows@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2
       with:
         files: target/surefire-reports/TEST-*.xml
-        check_name: Test Results (${{ input.os}})
+        check_name: Test Results (${{ inputs.os}})
